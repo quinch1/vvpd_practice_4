@@ -95,17 +95,11 @@ def print_diagonals(array):
 
 
 def sum_above_diagonal(array):
-    """
-    Функция №9. Считает сумму элементов,
-    расположенных выше главной диагонали.
-    """
+    """Задача №9. Вернуть сумму элементов выше главной диагонали."""
     total = 0
-    for i in range(len(array)):
-        for j in range(len(array[0])):
-            if j > i:
-                total += array[i][j]
-
-    print("Сумма элементов выше главной диагонали:", total)
+    for i, row in enumerate(array):
+        total += sum(row[i + 1:])
+    return total
 
 
 def min_of_row_maxes(array):
@@ -144,20 +138,16 @@ def replace_by_first_row_sum(array):
 
 
 def sum_positive_without_zeros(array):
-    """
-    Функция №31. Считает в строках
-    сумму положительных элементов
-    без нулей 
-    """
+    """Задача №31. Вернуть сумму положительных чисел в строках без нулей."""
     total = 0
-
     for row in array:
-        if 0 not in row:
-            for x in row:
-                if x > 0:
-                    total += x
+        if 0 in row:
+            continue
+        for value in row:
+            if value > 0:
+                total += value
+    return total
 
-    print("Сумма положительных элементов в строках:", total)
 
 def functions_menu(array):
     """
@@ -181,13 +171,13 @@ def functions_menu(array):
         if choice == "а":
             print_diagonals(array)
         elif choice == "б":
-            sum_above_diagonal(array)
+            print("Сумма элементов выше главной диагонали:", sum_above_diagonal(array))
         elif choice == "в":
             min_of_row_maxes(array)
         elif choice == "г":
             replace_by_first_row_sum(array)
         elif choice == "д":
-            sum_positive_without_zeros(array)
+            print("Сумма положительных элементов в строках:", sum_positive_without_zeros(array))
         elif choice == "е":
             flag = False
 
