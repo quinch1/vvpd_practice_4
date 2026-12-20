@@ -1,13 +1,28 @@
 import random
 
 
+def read_int(prompt, positive=False):
+    """Запрашивать целое число до корректного ввода."""
+    while True:
+        try:
+            value = int(input(prompt))
+        except ValueError:
+            print("Введите целое число.")
+            continue
+
+        if positive and value <= 0:
+            print("Размер должен быть больше нуля.")
+            continue
+        return value
+
+
 def input_size():
     """
     Функция, запрашивающая
     размер двумерного массива.
     """
-    rows = int(input("Введите количество строк: "))
-    cols = int(input("Введите количество столбцов: "))
+    rows = read_int("Введите количество строк: ", positive=True)
+    cols = read_int("Введите количество столбцов: ", positive=True)
 
     return rows, cols
 
@@ -21,7 +36,7 @@ def create_manual(rows, cols):
     for i in range(rows):
         row = []
         for j in range(cols):
-            row.append(int(input(f'Элемент [{i}][{j}]: ')))
+            row.append(read_int(f'Элемент [{i}][{j}]: '))
         array.append(row)
 
     return array
