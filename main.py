@@ -57,6 +57,15 @@ def create_auto(rows, cols):
     return array
 
 
+def read_choice(prompt, options):
+    """Повторять запрос, пока пользователь не выберет доступный пункт."""
+    while True:
+        choice = input(prompt).strip().lower()
+        if choice in options:
+            return choice
+        print("Нет такого пункта. Выберите один из вариантов:", ", ".join(options))
+
+
 def create_array(rows, cols, array):
     """
     Функция которая предлагает
@@ -70,7 +79,7 @@ def create_array(rows, cols, array):
     print('2) Автоматически')
     print('3) Назад')
 
-    choice = input('Выберите способ: ').strip()
+    choice = read_choice('Выберите способ: ', ('1', '2', '3'))
 
     if choice == '1':
         array = create_manual(rows, cols)
@@ -169,19 +178,18 @@ def functions_menu(array):
     Функция, которая выводит меню
     функций работы с массивом.
     """
-    flag = True
     if array == []:
         print("Сначала создайте массив")
         return
 
-    while flag:
+    while True:
         print("\nа. Напечатать главную и побочную диагонали")
         print("б. Сумма элементов выше главной диагонали")
         print("в. Минимальный из максимумов строк и его индексы")
         print("г. Заменить элементы меньше суммы первой строки на эту сумму")
         print("д. Сумма положительных элементов в строках без нулей")
         print("е. Назад")
-        choice = input("Выберите функцию: ")
+        choice = read_choice("Выберите функцию: ", ("а", "б", "в", "г", "д", "е"))
 
         if choice == "а":
             print_diagonals(array)
@@ -194,9 +202,9 @@ def functions_menu(array):
         elif choice == "д":
             print("Сумма положительных элементов в строках:", sum_positive_without_zeros(array))
         elif choice == "е":
-            flag = False
+            return
 
-        input("Нажмите Enter, чтобы вернуться назад")
+        input("Нажмите Enter для возврата к списку функций")
 
 
 def main():
@@ -215,7 +223,7 @@ def main():
         print("3. Просмотр массива")
         print("4. Выполнение функций")
         print("5. Выход")
-        choice = input("Выберите пункт: ")
+        choice = read_choice("Выберите пункт: ", ("1", "2", "3", "4", "5"))
 
         if choice == "1":
             rows, cols = input_size()
